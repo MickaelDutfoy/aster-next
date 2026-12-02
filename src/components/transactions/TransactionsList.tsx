@@ -29,7 +29,7 @@ export const TransactionsList = ({
   };
 
   const years = Array.from(
-    new Set(transactions.map((transaction) => new Date(transaction.date).getFullYear())),
+    new Set(transactions.map((transaction) => new Date(transaction.date).getUTCFullYear())),
   ).sort((a, b) => b - a);
 
   const sortedCategories = [...categories].sort((a, b) => a.name.localeCompare(b.name));
@@ -39,7 +39,7 @@ export const TransactionsList = ({
   const [selectedCategoryId, setSelectedCategoryId] = useState<number>(0);
 
   const filteredTransactions = transactions.filter((transaction) => {
-    const matchesYear = !selectedYear || new Date(transaction.date).getFullYear() === selectedYear;
+    const matchesYear = !selectedYear || new Date(transaction.date).getUTCFullYear() === selectedYear;
     const matchesCategory = !selectedCategoryId || transaction.category.id === selectedCategoryId;
 
     return matchesYear && matchesCategory;
@@ -66,6 +66,7 @@ export const TransactionsList = ({
   const getMonthLabel = (date: Date) =>
     new Intl.DateTimeFormat(localeMap[locale], {
       month: 'long',
+      timeZone: 'UTC',
       year: selectedYear ? undefined : 'numeric',
     }).format(date);
 
@@ -73,8 +74,8 @@ export const TransactionsList = ({
     { key: string; label: string; transactions: Transaction[] }[]
   >((groups, transaction) => {
     const date = new Date(transaction.date);
-    const year = date.getFullYear();
-    const month = date.getMonth();
+    const year = date.getUTCFullYear();
+    const month = date.getUTCMonth();
 
     const key = selectedYear ? `${month}` : `${year}-${month}`;
     const label = getMonthLabel(date).charAt(0).toUpperCase() + getMonthLabel(date).slice(1);
