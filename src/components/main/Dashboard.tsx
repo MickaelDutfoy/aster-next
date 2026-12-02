@@ -147,7 +147,7 @@ export const Dashboard = ({
           <h3>{t('dashboard.changelog.title')}</h3>
           <ul>
             <strong>
-              v1.7.4 ({displayDate(new Date(2026, 10, 15), locale)}){locale === 'fr' && ' '}:
+              v1.7.4 ({displayDate(new Date('2026-11-15'), locale)}){locale === 'fr' && ' '}:
             </strong>
             {t.raw('dashboard.changelog.items174').map((item: string, index: number) => (
               <li key={index}>{item}</li>
@@ -155,7 +155,7 @@ export const Dashboard = ({
           </ul>
           <ul>
             <strong>
-              v1.7.3 ({displayDate(new Date(2026, 9, 17), locale)}){locale === 'fr' && ' '}:
+              v1.7.3 ({displayDate(new Date('2026-10-17'), locale)}){locale === 'fr' && ' '}:
             </strong>
             {t.raw('dashboard.changelog.items173').map((item: string, index: number) => (
               <li key={index}>{item}</li>
@@ -163,7 +163,7 @@ export const Dashboard = ({
           </ul>
           <ul>
             <strong>
-              v1.7.2 ({displayDate(new Date(2026, 9, 11), locale)}){locale === 'fr' && ' '}:
+              v1.7.2 ({displayDate(new Date('2026-10-11'), locale)}){locale === 'fr' && ' '}:
             </strong>
             {t.raw('dashboard.changelog.items172').map((item: string, index: number) => (
               <li key={index}>{item}</li>

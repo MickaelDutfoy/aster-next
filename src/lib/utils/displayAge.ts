@@ -1,4 +1,9 @@
-export const displayAge = (birthDate: Date, lang: string, full = false): string => {
+export const displayAge = (
+  birthDate: Date,
+  lang: string,
+  full = false,
+  calendarDate = true,
+): string => {
   type Language = 'fr' | 'en' | 'nb';
 
   const AGE_LABELS = {
@@ -24,16 +29,14 @@ export const displayAge = (birthDate: Date, lang: string, full = false): string 
 
   const labels = AGE_LABELS[lang as Language] ?? AGE_LABELS.fr;
 
-  const toLocalDateOnly = (date: Date) => {
-    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  };
+  // Prisma DATE values represent calendar dates at midnight UTC.
+  // Real timestamps (such as notification creation dates) use local date parts.
+  const birth = new Date(birthDate);
+  const now = new Date();
 
-  const birth = toLocalDateOnly(new Date(birthDate));
-  const now = toLocalDateOnly(new Date());
-
-  let years = now.getFullYear() - birth.getFullYear();
-  let months = now.getMonth() - birth.getMonth();
-  let days = now.getDate() - birth.getDate();
+  let years = now.getFullYear() - (calendarDate ? birth.getUTCFullYear() : birth.getFullYear());
+  let months = now.getMonth() - (calendarDate ? birth.getUTCMonth() : birth.getMonth());
+  let days = now.getDate() - (calendarDate ? birth.getUTCDate() : birth.getDate());
 
   if (days < 0) {
     months--;

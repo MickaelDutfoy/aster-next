@@ -7,6 +7,7 @@ import { useRouter } from '@/i18n/routing';
 import { getAnimalOrg } from '@/lib/organizations/getAnimalOrg';
 import { Member } from '@/lib/types';
 import { displayAge } from '@/lib/utils/displayAge';
+import { localDateKey } from '@/lib/utils/displayDate';
 import { Notification } from '@prisma/client';
 import clsx from 'clsx';
 import { SquareArrowRight } from 'lucide-react';
@@ -23,7 +24,7 @@ export const NotificationCenter = ({
   const t = useTranslations();
   const router = useRouter();
   const locale = useLocale();
-    const now = new Date().toISOString().slice(0, 10);
+    const now = localDateKey();
 
   const readOne = async (notifId: number, url: string | null) => {
     await markAsRead(notifId);
@@ -88,9 +89,9 @@ export const NotificationCenter = ({
           >
             <div className={clsx(!notif.readAt && 'unread')}>
               <p className="age">
-                {now !== notif.createdAt.toISOString().slice(0, 10) && t('common.agoPrefix')}
-                {displayAge(notif.createdAt, locale)}
-                {now !== notif.createdAt.toISOString().slice(0, 10) && t('common.agoSuffix')}
+                {now !== localDateKey(notif.createdAt) && t('common.agoPrefix')}
+                {displayAge(notif.createdAt, locale, false, false)}
+                {now !== localDateKey(notif.createdAt) && t('common.agoSuffix')}
               </p>
               <p>{t(notif.messageKey, notif.messageParams as Record<string, string>)}</p>
               {notif.href && <SquareArrowRight className="link" size={26} />}

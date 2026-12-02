@@ -3,7 +3,7 @@
 import { Link, useRouter } from '@/i18n/routing';
 import { Animal, AnimalHealthAct, Family, Language, Member, Organization } from '@/lib/types';
 import { displayAge } from '@/lib/utils/displayAge';
-import { displayDate } from '@/lib/utils/displayDate';
+import { displayDate, localDateKey } from '@/lib/utils/displayDate';
 import { formatCurrency } from '@/lib/utils/formatCurrency';
 import { AnimalStatus, MemberRole, TransactionType } from '@prisma/client';
 import clsx from 'clsx';
@@ -30,7 +30,7 @@ export const AnimalDetails = ({
   const locale = useLocale() as Language;
   const t = useTranslations();
   const router = useRouter();
-  const now = new Date().toISOString().slice(0, 10);
+  const now = localDateKey();
 
   const [hiddenHealth, setHiddenHealth] = useState<boolean>(
     animal.status === AnimalStatus.ADOPTED ? true : false,
