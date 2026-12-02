@@ -14,7 +14,7 @@ import {
   Member,
 } from '@/lib/types';
 import { autoResizeTextarea } from '@/lib/utils/autoResizeTextarea';
-import { displayDate } from '@/lib/utils/displayDate';
+import { displayDate, localDateKey } from '@/lib/utils/displayDate';
 import { AnimalStatus, AnimalTestResult, Sex } from '@prisma/client';
 import { clsx } from 'clsx';
 import { Trash2 } from 'lucide-react';
@@ -127,7 +127,7 @@ export const AnimalForm = ({
 
     if (userFamilies.length === 1) {
       setStatus(AnimalStatus.FOSTERED);
-      setEntryDate(new Date().toISOString().slice(0, 10));
+      setEntryDate(localDateKey());
       setFamilyId(userFamilies[0].id);
     }
   }, []);
@@ -137,7 +137,7 @@ export const AnimalForm = ({
       (newStatus === AnimalStatus.FOSTERED && animal?.status !== AnimalStatus.FOSTERED) ||
       (newStatus === AnimalStatus.IN_TRIAL && animal?.status !== AnimalStatus.IN_TRIAL)
     ) {
-      setEntryDate(new Date().toISOString().slice(0, 10));
+      setEntryDate(localDateKey());
     } else {
       setEntryDate(undefined);
     }
